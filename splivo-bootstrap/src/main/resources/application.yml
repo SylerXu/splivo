@@ -1,0 +1,13 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: splivo
+  profiles:
+    active: dev
+#    active: dev
+#    active: prod
+#    active: test

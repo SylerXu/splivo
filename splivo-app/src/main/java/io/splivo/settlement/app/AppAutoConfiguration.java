@@ -1,0 +1,13 @@
+package io.splivo.settlement.app;
+
+import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
+import org.springframework.context.annotation.ComponentScan;
+
+/**
+ * @author Cyborg
+ * @since 2026/1/24
+ */
+@ConfigurationPropertiesScan
+@ComponentScan
+public class AppAutoConfiguration {
+}

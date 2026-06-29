@@ -1,0 +1,239 @@
+# 开发环境配置示例
+# 复制本文件为 application-dev.yml，填入真实配置后使用
+# application-dev.yml 已加入 .gitignore，不会提交到版本控制
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://localhost:3306/settlement?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&allowMultiQueries=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      auto-commit: true
+      idle-timeout: 30000
+      pool-name: SplivoSettleHikariCP
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      connection-test-query: SELECT 1
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 6000
+      password: ${REDIS_PASSWORD:}
+      jedis:
+        pool:
+          max-active: 1000
+          max-wait: -1
+          max-idle: 10
+          min-idle: 5
+
+mybatis-plus:
+  type-aliases-package: io.splivo.settlement.entity
+  mapper-locations: classpath*:mapper/**/*.xml
+  global-config:
+    banner: false
+    db-config:
+      id-type: AUTO
+      logic-delete-field: deleteFlag
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: true
+    lazy-loading-enabled: true
+    aggressive-lazy-loading: false
+    multiple-result-sets-enabled: true
+    use-column-label: true
+    use-generated-keys: true
+    default-executor-type: REUSE
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+
+logging:
+  level:
+    root: INFO
+    io.splivo: DEBUG
+    com.baomidou.mybatisplus: DEBUG
+    io.splivo.settlement.mapper: DEBUG
+  file:
+    path: logs
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level [%X{traceId}] %logger{36} - %msg%n"
+  logback:
+    rollingpolicy:
+      max-file-size: 100MB
+      max-history: 30
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+    swagger-model-name: 数据模型
+    enable-version: true
+    enable-swagger-models: true
+    enable-document-manage: true
+    enable-host-text: 127.0.0.1:8080
+    enable-host: false
+    enable-request-cache: true
+    enable-filter-multipart-api-method-type: POST
+    enable-filter-multipart-apis: false
+
+settlement:
+  cache:
+    alloc-rule:
+      maximum-size: 500
+      expire-after-write-hours: 24
+      enable-statistics: true
+
+  log:
+    controller:
+      enabled: false
+      print-request: true
+      print-response: true
+      max-request-length: 2000
+      max-response-length: 2000
+      print-execution-time: true
+
+  common:
+    exception:
+      show-full-message: true
+
+    swagger:
+      author: ${SWAGGER_AUTHOR:Developer}
+      description: 开发环境
+      version: 1.0.0
+      title: Splivo Settlement API
+      terms-of-service-url: https://github.com/SylerXu/splivo
+      base-packages:
+        "[Settlement管理平台接口]":
+          - io.splivo.settlement
+
+  microservice:
+    host:
+      uuid-service: ${UUID_SERVICE_URL:http://localhost:8081}
+      bill-service: ${BILL_SERVICE_URL:http://localhost:8082}
+      recover-service: ${RECOVER_SERVICE_URL:http://localhost:8083}
+      lot-service: ${LOT_SERVICE_URL:http://localhost:8084}
+      gate-service: ${GATE_SERVICE_URL:http://localhost:8085}
+      clear-settle-service: ${CLEAR_SETTLE_SERVICE_URL:http://localhost:8086}
+
+    key:
+      lot: ${LOT_SERVICE_KEY:}
+      gate: ${GATE_SERVICE_KEY:}
+
+  httpclient:
+    pool:
+      max-total: 200
+      max-per-route: 50
+      idle-timeout: 60000
+      time-to-live: 60000
+    timeout:
+      connect-timeout: 10000
+      socket-timeout: 10000
+      connection-request-timeout: 5000
+      response-timeout: 30000
+    ssl:
+      trust-all: true
+    log:
+      enabled: false
+      request-enabled: true
+      response-enabled: true
+      mask-sensitive: true
+      max-request-body-length: 2000
+      max-response-body-length: 2000
+      verbose-enabled: true
+      sensitive-fields:
+        - password
+        - passwd
+        - token
+        - secret
+        - key
+        - sign
+        - signature
+        - authorization
+        - cookie
+      mask-char: "*"
+      keep-chars: 3
+
+  httpclient-executor:
+    thread-pool:
+      core-size: 10
+      max-size: 50
+      queue-capacity: 200
+      keep-alive-seconds: 60
+
+  thread-pool:
+    async-task:
+      core-size: 2
+      max-size: 5
+      queue-capacity: 100
+      keep-alive-seconds: 60
+      await-termination-seconds: 30
+
+    alloc-flow:
+      core-size: 10
+      max-size: 20
+      queue-capacity: 500
+      keep-alive-seconds: 60
+      await-termination-seconds: 30
+
+    payment-callback:
+      core-size: 2
+      max-size: 5
+      queue-capacity: 50
+      keep-alive-seconds: 60
+      await-termination-seconds: 30
+
+    cache-invalidation:
+      core-size: 1
+      max-size: 3
+      queue-capacity: 50
+      keep-alive-seconds: 60
+      await-termination-seconds: 30
+
+  id-generator:
+    worker-id: 0
+    worker-id-bit-length: 6
+    seq-bit-length: 7
+    base-time: 1704067200000
+
+  mq:
+    ali-rocketmq-consumer:
+      enabled: false
+      group-id: ${MQ_CONSUMER_GROUP_ID:GID_settlement_dev}
+      access-key: ${MQ_ACCESS_KEY:}
+      secret-key: ${MQ_SECRET_KEY:}
+      name-srv-addr: ${MQ_NAME_SRV_ADDR:http://localhost:9876}
+      topic-tags-map:
+        ${MQ_TOPIC:settlement_notify}: [ "multi_recharge_pay_success", "single_recharge_pay_success", "single_refund_success" ]
+
+    ali-rocketmq-producer:
+      enabled: false
+      group-id: ${MQ_PRODUCER_GROUP_ID:GID_settlement_dev}
+      access-key: ${MQ_ACCESS_KEY:}
+      secret-key: ${MQ_SECRET_KEY:}
+      name-srv-addr: ${MQ_NAME_SRV_ADDR:http://localhost:9876}
+
+    ali-rocketmq-topic:
+      tags:
+        MULTI_RECHARGE_PAY_SUCCESS: ${MQ_TOPIC:settlement_notify}
+        RECOVER_RECOVER_ORDER_SUCCESS: ${MQ_TOPIC:settlement_notify}
+        SINGLE_RECHARGE_PAY_SUCCESS: ${MQ_TOPIC:settlement_notify}
+        SINGLE_REFUND_SUCCESS: ${MQ_TOPIC:settlement_notify}
+        RECOVER_ORDER_REFUND: ${MQ_TOPIC:settlement_notify}
+
+forest:
+  log-handler: io.splivo.settlement.bootstrap.config.forest.FormattedForestLogHandler
+  variables:
+    parkingGateHost: ${GATE_SERVICE_URL:http://localhost:8085}
+    parkingBillHost: ${BILL_SERVICE_URL:http://localhost:8082}
+    parkingLotHost: ${LOT_SERVICE_URL:http://localhost:8084}
+    recoverHost: ${RECOVER_SERVICE_URL:http://localhost:8083}
+    uuidHost: ${UUID_SERVICE_URL:http://localhost:8081}
+    clearSettleHost: ${CLEAR_SETTLE_SERVICE_URL:http://localhost:8086}
+  log-response-content: true
+  log-response-status: false

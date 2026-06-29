@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+	<springProperty scope="context" name="applicationName" source="spring.application.name"/>
+	<springProperty scope="context" name="mapperPackage" source="mybatis.sql.logger.mapper.package"/>
+	<springProperty scope="context" name="sqlLogDir" source="mybatis.sql.dir"/>
+	<springProperty scope="context" name="logDir" source="application.logger.dir.root"/>
+
+	<property name="CONSOLE_LOG_PATTERN"
+			  value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{traceId}] %logger{36} - %msg%n%ex{10}"/>
+	<property name="FILE_LOG_PATTERN"
+			  value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{traceId}] %logger{36} - %msg%n%ex{10}"/>
+
+	<!-- 控制台调试日志 -->
+	<appender name="consoleDebug" class="ch.qos.logback.core.ConsoleAppender">
+		<filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+			<level>DEBUG</level>
+		</filter>
+		<encoder charset="UTF-8">
+			<pattern>${CONSOLE_LOG_PATTERN}</pattern>
+		</encoder>
+	</appender>
+
+	<!-- 控制台INFO日志 -->
+	<appender name="consoleInfo" class="ch.qos.logback.core.ConsoleAppender">
+		<filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+			<level>INFO</level>
+		</filter>
+		<encoder charset="UTF-8">
+			<pattern>${CONSOLE_LOG_PATTERN}</pattern>
+		</encoder>
+	</appender>
+
+	<!-- 全部日志文件 -->
+	<appender name="fileAllLog" class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<File>${logDir}/out.log</File>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<FileNamePattern>${logDir}/${applicationName}.%d{yyyy-MM-dd}.log</FileNamePattern>
+			<maxHistory>1</maxHistory>
+			<totalSizeCap>3GB</totalSizeCap>
+			<cleanHistoryOnStart>true</cleanHistoryOnStart>
+		</rollingPolicy>
+		<encoder>
+			<charset>UTF-8</charset>
+			<pattern>${FILE_LOG_PATTERN}</pattern>
+		</encoder>
+	</appender>
+
+	<!-- SQL日志 -->
+	<appender name="fileSqlLog" class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<File>${sqlLogDir}/sql.${applicationName}.log</File>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<FileNamePattern>${sqlLogDir}/sql.${applicationName}.%d{yyyy-MM-dd}.log</FileNamePattern>
+			<maxHistory>5</maxHistory>
+			<totalSizeCap>15GB</totalSizeCap>
+			<cleanHistoryOnStart>true</cleanHistoryOnStart>
+		</rollingPolicy>
+		<encoder>
+			<charset>UTF-8</charset>
+			<pattern>${FILE_LOG_PATTERN}</pattern>
+		</encoder>
+	</appender>
+
+	<!-- 开发环境 -->
+	<springProfile name="dev">
+		<logger name="${mapperPackage}" level="DEBUG" additivity="false">
+			<appender-ref ref="consoleDebug"/>
+		</logger>
+		<root level="DEBUG">
+			<appender-ref ref="consoleDebug"/>
+		</root>
+	</springProfile>
+
+	<!-- 测试环境 -->
+	<springProfile name="test">
+		<root level="INFO">
+			<appender-ref ref="fileAllLog"/>
+		</root>
+	</springProfile>
+
+	<!-- 生产环境 -->
+	<springProfile name="prod">
+		<root level="INFO">
+			<appender-ref ref="fileAllLog"/>
+		</root>
+	</springProfile>
+
+</configuration>

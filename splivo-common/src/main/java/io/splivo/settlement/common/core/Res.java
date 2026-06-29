@@ -1,0 +1,43 @@
+package io.splivo.settlement.common.core;
+
+import io.splivo.settlement.common.exception.CommonCode;
+
+public class Res {
+
+    private final static String SUCCESS = "success";
+
+    private final static String FAILED = "failed";
+
+    public static <T> Result<T> ok() {
+        return new Result<>(CommonCode.SUCCESS_CODE, SUCCESS);
+    }
+
+    public static <T> Result<T> okAndMsg(String message) {
+        return new Result<>(CommonCode.SUCCESS_CODE, message);
+    }
+
+    public static <T> Result<T> ok(T data) {
+        return new Result<>(CommonCode.SUCCESS_CODE, data, SUCCESS);
+    }
+
+    public static <T> Result<T> error() {
+        return new Result<>(CommonCode.FAIL_CODE, FAILED);
+    }
+
+    public static <T> Result<T> error(String message) {
+        return new Result<>(CommonCode.FAIL_CODE, message);
+    }
+
+    public static <T> Result<T> response(int code, String msg) {
+        return new Result<>(code, msg);
+    }
+
+    public static <T> Result<T> response(int code, String msg, String traceId) {
+        return new ErrorResult<>(code, msg, traceId);
+    }
+
+    public static <T> Result<T> response(int code, String msg, T data) {
+        return new Result<>(code, data, msg);
+    }
+
+}

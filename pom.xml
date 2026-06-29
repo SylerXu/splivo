@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xmlns="http://maven.apache.org/POM/4.0.0"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<!-- ========== 项目基本信息 ========== -->
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.2.12</version>
+		<relativePath/>
+	</parent>
+
+	<groupId>io.splivo</groupId>
+	<artifactId>splivo</artifactId>
+	<version>2.2.0</version>
+	<packaging>pom</packaging>
+	<description>Splivo - DDD-based Payment Settlement Engine</description>
+	<url>https://github.com/SylerXu/splivo</url>
+
+	<!-- ========== 子模块声明 ========== -->
+	<modules>
+		<module>splivo-common</module>
+		<module>splivo-domain</module>
+		<module>splivo-infra</module>
+		<module>splivo-app</module>
+		<module>splivo-adapter</module>
+		<module>splivo-bootstrap</module>
+	</modules>
+
+	<!-- ========== 项目属性配置 ========== -->
+	<properties>
+		<!-- 编译环境配置 -->
+		<maven.compiler.source>17</maven.compiler.source>
+		<maven.compiler.target>17</maven.compiler.target>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<maven-compiler-plugin.version>3.11.0</maven-compiler-plugin.version>
+		<spring-boot.version>3.2.12</spring-boot.version>
+
+		<!-- 项目模块版本 -->
+		<splivo.version>2.2.0</splivo.version>
+
+		<!-- 工具类库版本管理 -->
+		<hutool.version>5.8.38</hutool.version>
+		<lombok.version>1.18.38</lombok.version>
+		<guava.version>33.4.8-jre</guava.version>
+
+		<!-- API文档工具版本管理 -->
+		<knife4j.version>4.4.0</knife4j.version>
+
+		<!-- 数据库相关版本管理 -->
+		<mybatis-plus-spring-boot3-starter.version>3.5.12</mybatis-plus-spring-boot3-starter.version>
+		<mybatis-plus-jsqlparser.version>3.5.12</mybatis-plus-jsqlparser.version>
+
+		<!-- 对象映射工具版本管理 -->
+		<mapstruct.version>1.5.5.Final</mapstruct.version>
+		<lombok-mapstruct.version>0.2.0</lombok-mapstruct.version>
+
+		<!-- 日志工具版本管理 -->
+		<logstash-logback-encoder.version>7.3</logstash-logback-encoder.version>
+
+		<!-- 消息队列版本管理 -->
+		<ali-rocketmq.version>1.8.8.8.Final</ali-rocketmq.version>
+
+		<!-- 鉴权SDK版本管理 -->
+		<security.sdk.version>1.0.6</security.sdk.version>
+
+		<!-- 阿里ttl线程池版本管理 -->
+		<transmittable-thread-local.version>2.14.5</transmittable-thread-local.version>
+
+		<!-- 并行流工具类库依赖版本管理 -->
+		<parallel-collectors.version>2.6.1</parallel-collectors.version>
+
+		<!-- HTTP客户端框架版本管理 -->
+		<forest.version>1.7.1</forest.version>
+
+		<!-- commons-lang3依赖版本管理 -->
+		<commons-lang3.version>3.19.0</commons-lang3.version>
+		<!-- commons-collections4依赖版本管理 -->
+		<commons-collections4.version>4.5.0</commons-collections4.version>
+
+		<!-- ID生成器版本管理 -->
+		<yitter-idgenerator.version>1.0.6</yitter-idgenerator.version>
+
+		<!-- 增强型 Java Stream 工具库版本管理 -->
+		<streamex.version>0.8.4</streamex.version>
+
+		<!-- vavr 函数式库-->
+		<vavr.version>0.10.7</vavr.version>
+
+		<!-- Spring重试机制版本管理 -->
+		<spring-retry.version>2.0.12</spring-retry.version>
+
+		<redisson.version>3.52.0</redisson.version>
+
+		<!-- Jackson JSON处理库版本管理 -->
+		<jackson.version>2.15.4</jackson.version>
+	</properties>
+
+	<!-- ========== 依赖版本管理（子模块继承） ========== -->
+	<dependencyManagement>
+		<dependencies>
+			<!-- ========== 项目内部模块依赖 ========== -->
+			<dependency>
+				<groupId>io.splivo</groupId>
+				<artifactId>splivo-common</artifactId>
+				<version>${splivo.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>io.splivo</groupId>
+				<artifactId>splivo-domain</artifactId>
+				<version>${splivo.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>io.splivo</groupId>
+				<artifactId>splivo-infra</artifactId>
+				<version>${splivo.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>io.splivo</groupId>
+				<artifactId>splivo-app</artifactId>
+				<version>${splivo.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>io.splivo</groupId>
+				<artifactId>splivo-adapter</artifactId>
+				<version>${splivo.version}</version>
+			</dependency>
+
+			<!-- ========== 第三方依赖版本管理 ========== -->
+			<!-- 代码简化工具，自动生成getter/setter/builder等 -->
+			<dependency>
+				<groupId>org.projectlombok</groupId>
+				<artifactId>lombok</artifactId>
+				<version>${lombok.version}</version>
+			</dependency>
+
+			<!-- Google工具库，提供缓存、集合、并发工具等 -->
+			<dependency>
+				<groupId>com.google.guava</groupId>
+				<artifactId>guava</artifactId>
+				<version>${guava.version}</version>
+			</dependency>
+
+			<!-- Hutool工具库 -->
+			<dependency>
+				<groupId>cn.hutool</groupId>
+				<artifactId>hutool-all</artifactId>
+				<version>${hutool.version}</version>
+			</dependency>
+
+			<!-- 基于OpenAPI3的API文档生成工具 -->
+			<dependency>
+				<groupId>com.github.xiaoymin</groupId>
+				<artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
+				<version>${knife4j.version}</version>
+			</dependency>
+
+			<!-- MyBatis-Plus ORM框架 -->
+			<dependency>
+				<groupId>com.baomidou</groupId>
+				<artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+				<version>${mybatis-plus-spring-boot3-starter.version}</version>
+			</dependency>
+
+			<!-- SQL解析器 -->
+			<dependency>
+				<groupId>com.baomidou</groupId>
+				<artifactId>mybatis-plus-jsqlparser</artifactId>
+				<version>${mybatis-plus-jsqlparser.version}</version>
+			</dependency>
+
+			<!-- Lombok与MapStruct绑定 -->
+			<dependency>
+				<groupId>org.projectlombok</groupId>
+				<artifactId>lombok-mapstruct-binding</artifactId>
+				<version>${lombok-mapstruct.version}</version>
+			</dependency>
+
+			<!-- MapStruct处理器 -->
+			<dependency>
+				<groupId>org.mapstruct</groupId>
+				<artifactId>mapstruct-processor</artifactId>
+				<version>${mapstruct.version}</version>
+			</dependency>
+
+			<!-- MapStruct核心库 -->
+			<dependency>
+				<groupId>org.mapstruct</groupId>
+				<artifactId>mapstruct</artifactId>
+				<version>${mapstruct.version}</version>
+			</dependency>
+
+			<!-- JSON格式日志输出 -->
+			<dependency>
+				<groupId>net.logstash.logback</groupId>
+				<artifactId>logstash-logback-encoder</artifactId>
+				<version>${logstash-logback-encoder.version}</version>
+			</dependency>
+
+			<!-- 阿里云RocketMQ客户端 -->
+			<dependency>
+				<groupId>com.aliyun.openservices</groupId>
+				<artifactId>ons-client</artifactId>
+				<version>${ali-rocketmq.version}</version>
+			</dependency>
+
+			<!-- 自定义鉴权SDK（替换为你自己的实现） -->
+			<!-- <dependency>
+				<groupId>your.groupId</groupId>
+				<artifactId>your-security-sdk</artifactId>
+				<version>${security.sdk.version}</version>
+			</dependency> -->
+
+			<!-- 阿里TTL线程池 -->
+			<dependency>
+				<groupId>com.alibaba</groupId>
+				<artifactId>transmittable-thread-local</artifactId>
+				<version>${transmittable-thread-local.version}</version>
+			</dependency>
+
+			<!-- 并行流工具类库 -->
+			<dependency>
+				<groupId>com.pivovarit</groupId>
+				<artifactId>parallel-collectors</artifactId>
+				<version>${parallel-collectors.version}</version>
+			</dependency>
+
+			<!-- Forest声明式HTTP客户端框架 -->
+			<dependency>
+				<groupId>com.dtflys.forest</groupId>
+				<artifactId>forest-spring-boot3-starter</artifactId>
+				<version>${forest.version}</version>
+			</dependency>
+
+			<!-- Apache Commons Lang3 -->
+			<dependency>
+				<groupId>org.apache.commons</groupId>
+				<artifactId>commons-lang3</artifactId>
+				<version>${commons-lang3.version}</version>
+			</dependency>
+
+			<!-- Apache Commons Collections4 -->
+			<dependency>
+				<groupId>org.apache.commons</groupId>
+				<artifactId>commons-collections4</artifactId>
+				<version>${commons-collections4.version}</version>
+			</dependency>
+
+			<!-- Yitter 雪花ID生成器 -->
+			<dependency>
+				<groupId>com.github.yitter</groupId>
+				<artifactId>yitter-idgenerator</artifactId>
+				<version>${yitter-idgenerator.version}</version>
+			</dependency>
+
+			<!-- StreamEx -->
+			<dependency>
+				<groupId>one.util</groupId>
+				<artifactId>streamex</artifactId>
+				<version>${streamex.version}</version>
+			</dependency>
+
+			<!-- Vavr 函数式库 -->
+			<dependency>
+				<groupId>io.vavr</groupId>
+				<artifactId>vavr</artifactId>
+				<version>${vavr.version}</version>
+			</dependency>
+
+			<!-- Redisson -->
+			<dependency>
+				<groupId>org.redisson</groupId>
+				<artifactId>redisson-spring-boot-starter</artifactId>
+				<version>${redisson.version}</version>
+			</dependency>
+
+			<!-- Spring Retry -->
+			<dependency>
+				<groupId>org.springframework.retry</groupId>
+				<artifactId>spring-retry</artifactId>
+				<version>${spring-retry.version}</version>
+			</dependency>
+
+			<!-- ========== Jackson JSON处理库版本管理 ========== -->
+			<!-- Jackson核心库 -->
+			<dependency>
+				<groupId>com.fasterxml.jackson.core</groupId>
+				<artifactId>jackson-core</artifactId>
+				<version>${jackson.version}</version>
+			</dependency>
+
+			<!-- Jackson注解库 -->
+			<dependency>
+				<groupId>com.fasterxml.jackson.core</groupId>
+				<artifactId>jackson-annotations</artifactId>
+				<version>${jackson.version}</version>
+			</dependency>
+
+			<!-- Jackson数据绑定库 -->
+			<dependency>
+				<groupId>com.fasterxml.jackson.core</groupId>
+				<artifactId>jackson-databind</artifactId>
+				<version>${jackson.version}</version>
+			</dependency>
+
+			<!-- Jackson JDK8类型支持 -->
+			<dependency>
+				<groupId>com.fasterxml.jackson.datatype</groupId>
+				<artifactId>jackson-datatype-jdk8</artifactId>
+				<version>${jackson.version}</version>
+			</dependency>
+
+			<!-- Jackson JSR310时间类型支持 -->
+			<dependency>
+				<groupId>com.fasterxml.jackson.datatype</groupId>
+				<artifactId>jackson-datatype-jsr310</artifactId>
+				<version>${jackson.version}</version>
+			</dependency>
+
+			<!-- Jackson参数名称模块 -->
+			<dependency>
+				<groupId>com.fasterxml.jackson.module</groupId>
+				<artifactId>jackson-module-parameter-names</artifactId>
+				<version>${jackson.version}</version>
+			</dependency>
+
+		</dependencies>
+	</dependencyManagement>
+
+	<!-- ========== 构建配置 ========== -->
+	<build>
+		<pluginManagement>
+			<plugins>
+				<!-- Maven Toolchains 插件配置（指定JDK17） -->
+				<!--				<plugin>-->
+				<!--					<groupId>org.apache.maven.plugins</groupId>-->
+				<!--					<artifactId>maven-toolchains-plugin</artifactId>-->
+				<!--					<version>3.2.0</version>-->
+				<!--					<configuration>-->
+				<!--						<toolchains>-->
+				<!--							<jdk>-->
+				<!--								<version>17</version>-->
+				<!--							</jdk>-->
+				<!--						</toolchains>-->
+				<!--					</configuration>-->
+				<!--				</plugin>-->
+
+				<!-- Maven编译插件配置 -->
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-compiler-plugin</artifactId>
+					<version>${maven-compiler-plugin.version}</version>
+					<configuration>
+						<annotationProcessorPaths>
+							<path>
+								<groupId>org.springframework.boot</groupId>
+								<artifactId>spring-boot-configuration-processor</artifactId>
+								<version>${spring-boot.version}</version>
+							</path>
+							<path>
+								<groupId>org.projectlombok</groupId>
+								<artifactId>lombok</artifactId>
+								<version>${lombok.version}</version>
+							</path>
+							<path>
+								<groupId>org.mapstruct</groupId>
+								<artifactId>mapstruct-processor</artifactId>
+								<version>${mapstruct.version}</version>
+							</path>
+						</annotationProcessorPaths>
+						<source>17</source>
+						<target>17</target>
+					</configuration>
+				</plugin>
+
+				<!-- Spring Boot构建插件 -->
+				<plugin>
+					<groupId>org.springframework.boot</groupId>
+					<artifactId>spring-boot-maven-plugin</artifactId>
+					<version>${spring-boot.version}</version>
+					<configuration>
+						<excludes>
+							<exclude>
+								<groupId>org.projectlombok</groupId>
+								<artifactId>lombok</artifactId>
+							</exclude>
+						</excludes>
+					</configuration>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+
+		<!-- 所有子模块启用Toolchains -->
+		<!--		<plugins>-->
+		<!--			<plugin>-->
+		<!--				<groupId>org.apache.maven.plugins</groupId>-->
+		<!--				<artifactId>maven-toolchains-plugin</artifactId>-->
+		<!--				<executions>-->
+		<!--					<execution>-->
+		<!--						<goals>-->
+		<!--							<goal>toolchain</goal>-->
+		<!--						</goals>-->
+		<!--					</execution>-->
+		<!--				</executions>-->
+		<!--			</plugin>-->
+		<!--		</plugins>-->
+	</build>
+
+	<repositories>
+		<repository>
+			<id>aliyun-repo</id>
+			<url>https://maven.aliyun.com/repository/public</url>
+		</repository>
+	</repositories>
+
+</project>

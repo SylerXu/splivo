@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xmlns="http://maven.apache.org/POM/4.0.0"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>io.splivo</groupId>
+		<artifactId>splivo</artifactId>
+		<version>2.2.0</version>
+		<relativePath>../pom.xml</relativePath>
+	</parent>
+
+	<artifactId>splivo-adapter</artifactId>
+	<packaging>jar</packaging>
+	<description>适配器层 - 包含Controller、MQ监听器、VO、请求/响应对象、API文档等</description>
+
+	<dependencies>
+		<!-- ========== 项目内部依赖 ========== -->
+		<!-- 应用层 -->
+		<dependency>
+			<groupId>io.splivo</groupId>
+			<artifactId>splivo-app</artifactId>
+		</dependency>
+
+		<!-- ========== 消息队列 ========== -->
+		<!-- 阿里云RocketMQ -->
+		<dependency>
+			<groupId>com.aliyun.openservices</groupId>
+			<artifactId>ons-client</artifactId>
+		</dependency>
+
+
+		<!-- 自定义鉴权SDK（替换为你自己的实现） -->
+		<!-- <dependency>
+			<groupId>your.groupId</groupId>
+			<artifactId>your-security-sdk</artifactId>
+		</dependency> -->
+
+		<!-- API文档工具依赖 -->
+		<!-- 基于OpenAPI3的API文档生成工具 -->
+		<dependency>
+			<groupId>com.github.xiaoymin</groupId>
+			<artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
+			<version>${knife4j.version}</version>
+		</dependency>
+
+		<!-- AOP相关依赖 -->
+		<!-- 面向切面编程支持，事务、缓存等 -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-aop</artifactId>
+		</dependency>
+
+
+		<!-- 阿里TTL线程池依赖 -->
+		<dependency>
+			<groupId>com.alibaba</groupId>
+			<artifactId>transmittable-thread-local</artifactId>
+			<version>${transmittable-thread-local.version}</version>
+		</dependency>
+
+		<!-- ========== 工具类 ========== -->
+		<!-- Lombok -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+		</dependency>
+
+		<!-- MapStruct -->
+		<dependency>
+			<groupId>org.mapstruct</groupId>
+			<artifactId>mapstruct</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.mapstruct</groupId>
+			<artifactId>mapstruct-processor</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok-mapstruct-binding</artifactId>
+		</dependency>
+
+		<!-- 测试依赖 -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
